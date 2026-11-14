@@ -1,4 +1,6 @@
-﻿-- Initial schema: apply once using psql -v ON_ERROR_STOP=1 -1.
+-- HISTORICAL DESIGN ONLY. Do not apply to the current Supabase project.
+-- See docs/supabase-profiles.sql and README.md for the active architecture.
+-- Initial schema: apply once using psql -v ON_ERROR_STOP=1 -1.
 -- This file is intentionally non-destructive. Never rerun on an existing schema.
 CREATE TABLE schema_migrations (version bigint PRIMARY KEY, applied_at timestamptz NOT NULL DEFAULT now());
 CREATE TABLE users (

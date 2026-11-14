@@ -1,37 +1,4 @@
 // ==================================================
-// GUBITER SEARCH
-// ==================================================
-
-const searchInput = document.getElementById("searchInput");
-const searchButton = document.getElementById("searchButton");
-
-if (searchInput && searchButton) {
-
-    searchButton.addEventListener("click", function () {
-
-        const searchTerm = searchInput.value.trim();
-
-        if (searchTerm === "") {
-            alert("Please enter something to search.");
-            return;
-        }
-
-        alert("Search for: " + searchTerm);
-    });
-
-
-    searchInput.addEventListener("keydown", function (event) {
-
-        if (event.key === "Enter") {
-            searchButton.click();
-        }
-
-    });
-
-}
-
-
-// ==================================================
 // GUBITER THEME SYSTEM
 // ==================================================
 
@@ -68,10 +35,7 @@ if (themeButton && themeMenu) {
                 selectedTheme
             );
 
-            localStorage.setItem(
-                "gubiter-theme",
-                selectedTheme
-            );
+            try { localStorage.setItem("gubiter-theme", selectedTheme); } catch { /* Theme still works without persistence. */ }
 
             themeMenu.classList.remove("open");
 
@@ -102,9 +66,10 @@ if (themeButton && themeMenu) {
 // LOAD SAVED THEME
 // ==================================================
 
-const savedTheme = localStorage.getItem("gubiter-theme");
+let savedTheme;
+try { savedTheme = localStorage.getItem("gubiter-theme"); } catch { /* Use the default when storage is blocked. */ }
 
-if (savedTheme) {
+if (["light", "dark", "brown", "blue", "oxblood"].includes(savedTheme)) {
 
     document.documentElement.setAttribute(
         "data-theme",

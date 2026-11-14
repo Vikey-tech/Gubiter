@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "supabase": "3.1.0"
+  },
+  "name": "gubiter-development",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/auth.test.cjs"
+  }
+}

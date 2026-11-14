@@ -6,3 +6,5 @@
 *.test
 coverage.out
 uploads/
+
+node_modules/

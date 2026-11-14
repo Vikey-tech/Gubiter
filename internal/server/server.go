@@ -43,14 +43,15 @@ func New(webRoot string) http.Handler {
 		assets.ServeHTTP(w, r)
 	})))
 	pages := map[string]string{"/": "index.html", "/login.html": "login.html", "/register.html": "register.html", "/profile.html": "profile.html"}
-	mux.HandleFunc("GET /", func(w http.ResponseWriter, r *http.Request) {
-		page, ok := pages[r.URL.Path]
-		if !ok {
-			http.NotFound(w, r)
-			return
+	for route, page := range pages {
+		pattern := "GET " + route
+		if route == "/" {
+			pattern = "GET /{$}"
 		}
-		http.ServeFile(w, r, filepath.Join(webRoot, page))
-	})
+		mux.HandleFunc(pattern, func(w http.ResponseWriter, r *http.Request) {
+			http.ServeFile(w, r, filepath.Join(webRoot, page))
+		})
+	}
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")

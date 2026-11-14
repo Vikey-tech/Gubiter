@@ -654,9 +654,9 @@ input {
         min-height: 64px;
     }
 
-    .nav-actions .login-btn {
-        display: none;
-    }
+    .nav-actions .login-btn { display: inline-block; padding: 8px; font-size: 14px; }
+    .nav-container { flex-wrap: wrap; gap: 12px; padding: 12px 0; }
+    .nav-actions { flex-wrap: wrap; gap: 6px; }
 
     .theme-button {
         font-size: 13px;
@@ -954,3 +954,10 @@ input {
 #logoutButton { background: transparent; color: var(--text); border: 1px solid var(--border); }
 button:disabled { opacity: .6; cursor: wait; }
 @media (max-width: 600px) { .profile-page { padding: 28px 0; } .profile-section { padding: 20px; } .profile-heading h1 { font-size: 26px; } }
+
+.development-notice { padding-top: 20px; color: var(--muted); }
+button:disabled { cursor: not-allowed; }
+.footer-links { flex-wrap: wrap; }
+
+.star-avatar .avatar-placeholder { display: grid; place-items: center; width: 56px; height: 56px; background: var(--surface); color: var(--text); font-weight: 800; font-size: 28px; }
+.profile-heading .star-avatar { flex-shrink: 0; }
