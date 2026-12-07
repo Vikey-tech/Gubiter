@@ -1321,3 +1321,34 @@ html[data-theme='oxblood'] .star-avatar {
         transition: none !important;
     }
 }
+
+/* Private avatar upload controls */
+.profile-avatar-upload input[type="file"] {
+    width: 100%;
+    padding: 11px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg);
+    color: var(--text);
+}
+.profile-avatar-upload input[type="file"]::file-selector-button {
+    margin-right: 12px;
+    padding: 8px 11px;
+    border: 1px solid var(--border-strong);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+}
+.profile-avatar-upload .auth-submit {
+    margin-top: 12px;
+}
+#avatarMessage {
+    min-height: 22px;
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 12px;
+}
+.profile-heading .star-avatar img[hidden] {
+    display: none !important;
+}
