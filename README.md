@@ -33,7 +33,7 @@ Go tests cover startup, public pages, GET/HEAD, method restrictions, unavailable
 GET /healthz returns 200. GET /readyz intentionally returns 503 until application database readiness is implemented. /api/ routes return 503 without pretending success.
 
 ## Current limitations and deployment
-Homepage cards are labelled design previews. Search, public creator pages and playback are unavailable. Terms/privacy content must be prepared before public registration. Star-frame styling is connected to a square placeholder; actual avatar uploads remain unimplemented.
+Homepage cards are labelled design previews. Search, public creator pages and playback are unavailable. Terms/privacy content must be prepared before public registration. The signed-in profile uses a theme-matched animated metallic star frame around a square placeholder, with reduced-motion support. Actual avatar uploads remain unimplemented; visual checks across themes and screen sizes are still outstanding.
 
 There is no approved production deployment yet. Before deployment: finish authorization and moderation, real account/email tests, media/storage permissions, environment configuration, HTTPS, backups/restore, monitoring and security review. Obtain owner approval before public deployment or provider activation. Do not use go run as a production service configuration.
 
