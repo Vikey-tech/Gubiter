@@ -11,6 +11,12 @@
     const avatarPlaceholder = document.getElementById('avatarPlaceholder');
     const avatarFrame = document.getElementById('profileAvatarFrame');
     const avatarMessage = document.getElementById('avatarMessage');
+    const avatarUploadHelp = document.getElementById('avatarUploadHelp');
+    const profilePublicInput = document.getElementById('profilePublic');
+    const profileVisibility = document.getElementById('profileVisibility');
+    const profileAboutVisibility = document.getElementById('profileAboutVisibility');
+    const publicProfileLink = document.getElementById('publicProfileLink');
+    const moderationLink = document.getElementById('moderationLink');
     let verifiedUser;
     let hasProfile = false;
     if (avatarInput) avatarInput.disabled = true;
@@ -146,6 +152,15 @@
         document.getElementById('accountName').textContent = row.display_name || row.username;
         document.getElementById('accountHandle').textContent = '@' + row.username;
         document.getElementById('accountBio').textContent = row.bio || 'Tell the community a little about yourself.';
+        if (profileVisibility) profileVisibility.textContent = row.is_public ? 'Public creator profile' : 'Private profile';
+        if (profileAboutVisibility) profileAboutVisibility.textContent = row.is_public ? 'Visible to everyone at your public creator page.' : 'Private until you choose to make it public.';
+        if (avatarUploadHelp) avatarUploadHelp.textContent = row.is_public
+            ? 'JPEG, PNG or WebP. Up to 5 MB. Your photo is visible on your public creator page.'
+            : 'JPEG, PNG or WebP. Up to 5 MB. Only you can access this photo while your profile is private.';
+        if (publicProfileLink) {
+            publicProfileLink.href = '/@' + encodeURIComponent(row.username);
+            publicProfileLink.hidden = !row.is_public;
+        }
         showAvatar(row.avatar_path).catch(() => {
             if (avatarMessage) avatarMessage.textContent = 'Your profile photo could not load. Reload the page to try again.';
         });
@@ -157,11 +172,11 @@
         const bio = editor.elements.bio.value.trim();
         if (!/^[a-z0-9_]{3,30}$/.test(username)) throw new Error('Use 3-30 lowercase letters, numbers or underscores for your username.');
         if (display_name.length > 80 || bio.length > 500) throw new Error('Keep your name under 81 characters and your bio under 501 characters.');
-        const changes = { username, display_name, bio };
+        const changes = { username, display_name, bio, is_public: Boolean(profilePublicInput?.checked) };
         const query = hasProfile
             ? client.from('profiles').update(changes).eq('id', verifiedUser.id)
             : client.from('profiles').insert({ id: verifiedUser.id, ...changes });
-        const { data, error } = await query.select('username, display_name, bio, avatar_path').single();
+        const { data, error } = await query.select('username, display_name, bio, avatar_path, is_public').single();
         if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Please choose another.');
             throw new Error('Your profile could not be saved. Please try again.');
@@ -175,7 +190,7 @@
     avatarInput?.addEventListener('change', () => {
         const file = avatarInput.files?.[0];
         if (avatarUploadButton) avatarUploadButton.disabled = !file || !hasProfile;
-        if (avatarMessage) avatarMessage.textContent = file ? 'Ready to upload. Your photo stays private.' : '';
+        if (avatarMessage) avatarMessage.textContent = file ? (profilePublicInput?.checked ? 'Ready to upload. This photo will appear on your public profile.' : 'Ready to upload. Your photo stays private.') : '';
     });
     avatarUploadButton?.addEventListener('click', async () => {
         const file = avatarInput?.files?.[0];
@@ -194,7 +209,8 @@
         }
         avatarUploadButton.disabled = true;
         avatarInput.disabled = true;
-        if (avatarMessage) avatarMessage.textContent = 'Uploading your private photo…';
+        if (avatarMessage) avatarMessage.textContent = profilePublicInput?.checked ? 'Uploading your profile photo…' : 'Uploading your private photo…';
+        let uploadedToStorage = false;
         try {
             const path = verifiedUser.id + '/avatar';
             const { error: uploadError } = await client.storage.from('profile-avatars').upload(path, file, {
@@ -203,6 +219,7 @@
                 upsert: true
             });
             if (uploadError) throw uploadError;
+            uploadedToStorage = true;
             const { data, error: profileError } = await client.from('profiles')
                 .update({ avatar_path: path })
                 .eq('id', verifiedUser.id)
@@ -216,7 +233,9 @@
                 if (avatarMessage) avatarMessage.textContent = 'Photo saved. Reload the page if it does not appear.';
             }
         } catch {
-            if (avatarMessage) avatarMessage.textContent = 'Your photo could not be uploaded. Check the file and try again.';
+            if (avatarMessage) avatarMessage.textContent = uploadedToStorage
+                ? 'Your photo uploaded, but your profile could not link it. Save your profile and try again.'
+                : 'Your photo could not be uploaded. Check the file and try again.';
         } finally {
             avatarInput.disabled = false;
             avatarUploadButton.disabled = !avatarInput.files?.[0];
@@ -247,7 +266,7 @@
                 if (editor) {
                     verifiedUser = data.user;
                     const { data: row, error: profileError } = await client.from('profiles')
-                        .select('username, display_name, bio, avatar_path').eq('id', verifiedUser.id).maybeSingle();
+                        .select('username, display_name, bio, avatar_path, is_public').eq('id', verifiedUser.id).maybeSingle();
                     if (profileError) { say('Your profile could not load. Reload to try again.'); return; }
                     hasProfile = Boolean(row);
                     if (avatarInput) avatarInput.disabled = !hasProfile;
@@ -255,7 +274,13 @@
                     editor.elements.username.value = row?.username || verifiedUser.user_metadata?.username || '';
                     editor.elements.displayName.value = row?.display_name || '';
                     editor.elements.bio.value = row?.bio || '';
+                    if (profilePublicInput) profilePublicInput.checked = Boolean(row?.is_public);
                     if (row) showProfile(row);
+                    if (moderationLink) {
+                        const { data: mod, error: modError } = await client.from('gubiter_moderators')
+                            .select('user_id').eq('user_id', verifiedUser.id).maybeSingle();
+                        moderationLink.hidden = Boolean(modError || !mod);
+                    }
                     editor.hidden = false;
                     say(row ? 'Your profile is up to date.' : 'Choose a unique username and save your profile to get started.');
                 }

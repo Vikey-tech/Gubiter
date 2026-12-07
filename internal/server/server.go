@@ -52,12 +52,37 @@ func New(webRoot string) http.Handler {
 			http.ServeFile(w, r, filepath.Join(webRoot, page))
 		})
 	}
+	mux.HandleFunc("GET /creator.html", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, filepath.Join(webRoot, "creator.html"))
+	})
+	mux.HandleFunc("GET /moderation.html", func(w http.ResponseWriter, r *http.Request) {
+		http.ServeFile(w, r, filepath.Join(webRoot, "moderation.html"))
+	})
+	mux.HandleFunc("GET /{creator}", func(w http.ResponseWriter, r *http.Request) {
+		slug := r.PathValue("creator")
+		if !strings.HasPrefix(slug, "@") {
+			http.NotFound(w, r)
+			return
+		}
+		username := strings.TrimPrefix(slug, "@")
+		if len(username) < 3 || len(username) > 30 {
+			http.NotFound(w, r)
+			return
+		}
+		for _, char := range username {
+			if !(char >= 'a' && char <= 'z' || char >= '0' && char <= '9' || char == '_') {
+				http.NotFound(w, r)
+				return
+			}
+		}
+		http.ServeFile(w, r, filepath.Join(webRoot, "creator.html"))
+	})
 	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.Header().Set("X-Content-Type-Options", "nosniff")
 		w.Header().Set("Referrer-Policy", "strict-origin-when-cross-origin")
 		w.Header().Set("X-Frame-Options", "DENY")
 		w.Header().Set("Permissions-Policy", "camera=(), microphone=(), geolocation=()")
-		w.Header().Set("Content-Security-Policy", "default-src 'self'; connect-src 'self' https://eosedilylahuqogqzdjf.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data:; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
+		w.Header().Set("Content-Security-Policy", "default-src 'self'; connect-src 'self' https://eosedilylahuqogqzdjf.supabase.co; script-src 'self'; style-src 'self'; img-src 'self' data: https://eosedilylahuqogqzdjf.supabase.co; media-src 'self'; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'")
 		mux.ServeHTTP(w, r)
 	})
 }

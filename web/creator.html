@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Public creator profile on Gubiter.">
+    <title>Creator | Gubiter</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">Gubiter</a>
+            <nav class="nav-links" aria-label="Main navigation">
+                <a href="/">Home</a>
+                <a href="/#feed">Feed</a>
+                <a href="/#creators">Creators</a>
+            </nav>
+            <div class="nav-actions">
+                <a href="/profile.html" class="login-btn">My profile</a>
+                <a href="/login.html" class="register-btn">Sign in</a>
+            </div>
+        </div>
+    </header>
+
+    <main class="creator-page container">
+        <p id="creatorPageStatus" class="feed-status" role="status" aria-live="polite">Loading creator…</p>
+        <section id="creatorPublicProfile" class="creator-public-profile" hidden>
+            <div class="creator-cover" aria-hidden="true"></div>
+            <div class="creator-public-content">
+                <div class="creator-public-heading">
+                    <span class="star-avatar creator-star-avatar" id="creatorAvatarFrame" role="img" aria-label="Creator avatar">
+                        <img id="creatorAvatarImage" alt="" aria-hidden="true" hidden>
+                        <span class="avatar-placeholder" id="creatorAvatarPlaceholder" aria-hidden="true">G</span>
+                    </span>
+                    <div>
+                        <p class="section-label">GUBITER CREATOR</p>
+                        <h1 id="creatorDisplayName"></h1>
+                        <p id="creatorUsername" class="creator-handle"></p>
+                    </div>
+                </div>
+                <p id="creatorBio" class="creator-public-bio"></p>
+                <p class="creator-public-note">This creator chose to make this profile public. Email and private posts stay private.</p>
+            </div>
+        </section>
+        <section id="creatorPostSection" class="creator-post-section" hidden>
+            <div class="section-heading">
+                <div><p class="section-label">SHARED BY THIS CREATOR</p><h2>Public posts</h2></div>
+            </div>
+            <p id="creatorPostsStatus" class="feed-status" role="status" aria-live="polite"></p>
+            <div id="creatorPosts" class="feed-list"></div>
+        </section>
+    </main>
+
+    <footer class="footer"><div class="container footer-content"><div><a href="/" class="logo">Gubiter</a><p>Discover. Create. Connect.</p></div><div class="footer-links"><a href="/#feed">Community feed</a><a href="/profile.html">My profile</a></div></div></footer>
+
+    <script src="/static/js/app.js"></script>
+    <script src="/static/vendor/supabase.js"></script>
+    <script src="/static/js/supabase-config.js"></script>
+    <script src="/static/js/public-client.js"></script>
+    <script src="/static/js/creator.js"></script>
+</body>
+</html>

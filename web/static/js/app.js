@@ -5,6 +5,31 @@
 const themeButton = document.getElementById("themeButton");
 const themeMenu = document.getElementById("themeMenu");
 const themeOptions = document.querySelectorAll(".theme-option");
+const accountMenuButton = document.getElementById("accountMenuButton");
+const accountMenu = document.getElementById("accountMenu");
+
+if (accountMenuButton && accountMenu) {
+    accountMenuButton.addEventListener("click", (event) => {
+        event.stopPropagation();
+        const isOpen = accountMenu.classList.toggle("open");
+        accountMenuButton.setAttribute("aria-expanded", String(isOpen));
+    });
+
+    document.addEventListener("click", (event) => {
+        if (!accountMenuButton.contains(event.target) && !accountMenu.contains(event.target)) {
+            accountMenu.classList.remove("open");
+            accountMenuButton.setAttribute("aria-expanded", "false");
+        }
+    });
+
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && accountMenu.classList.contains("open")) {
+            accountMenu.classList.remove("open");
+            accountMenuButton.setAttribute("aria-expanded", "false");
+            accountMenuButton.focus();
+        }
+    });
+}
 
 
 // Make sure the theme system exists on the page

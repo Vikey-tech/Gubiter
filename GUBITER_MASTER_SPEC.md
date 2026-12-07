@@ -261,13 +261,9 @@ Each profile should contain:
 - Edit profile.
 - Account settings.
 
-### E. Special Gubiter star profile frame
+### E. Gubiter profile photo frame
 
-The profile image should remain square inside a distinctive four-point star frame.
-
-The image must not simply be cropped into a star.
-
-The star frame should have theme-sensitive metallic colours:
+The profile image should use the familiar circular crop used by social profiles, with a theme-sensitive metallic circular frame:
 
 - Light: dark metallic.
 - Dark: silver or white metallic.
@@ -277,9 +273,9 @@ The star frame should have theme-sensitive metallic colours:
 
 The verification badge must be separate from the star frame.
 
-Ordinary users get the star frame without a verification badge.
+Ordinary users get the circular frame without a verification badge.
 
-Verified users get the star frame and the appropriate verification badge.
+Verified users get the circular frame and the appropriate verification badge.
 
 ### F. Three verification levels
 
@@ -520,7 +516,7 @@ Gubiter must have a distinctive professional identity.
 
 Keep the five themes.
 
-Keep the four-point star profile frame.
+Keep the circular profile photo and theme-sensitive metallic frame.
 
 Make the website:
 - Responsive.

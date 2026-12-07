@@ -14,7 +14,7 @@ Open http://127.0.0.1:8080 . Stop with Ctrl+C. HTTP_ADDR can override the loopba
 ## Accounts and database
 Supabase Auth and private profile editing are implemented. The browser uses the public project URL and publishable key in web/static/js/supabase-config.js. Never put secret/service-role keys in browser code or Git. The Go server currently serves pages/assets; it does not provide application database APIs.
 
-The connected project has migration 20261111185335_create_auth_profiles. docs/supabase-profiles.sql records its schema. Profiles use Auth UUIDs, unique lowercase usernames and owner-only row-level security. Username reservation occurs when saving a profile, not at signup. Account-type metadata grants no privileged role.
+The connected project has migrations for Auth profiles, private avatars and the creator feed. Existing profiles default to private. Owners can explicitly make a profile public; email and other Auth data are not stored in the public profiles table. Public avatars are readable only while their profile is public. Profile owner permissions for `avatar_path` and `is_public` are column-scoped and enforced alongside RLS. See `docs/CONTENT_MODERATION.md` before enabling public posting.
 
 Do not apply migrations/000001_initial.sql to Supabase: it is an obsolete standalone design. No local PostgreSQL installation is required. Before schema changes, inspect actual hosted schema and policies and establish reproducible migrations.
 
@@ -33,7 +33,7 @@ Go tests cover startup, public pages, GET/HEAD, method restrictions, unavailable
 GET /healthz returns 200. GET /readyz intentionally returns 503 until application database readiness is implemented. /api/ routes return 503 without pretending success.
 
 ## Current limitations and deployment
-Homepage cards are labelled design previews. Search, public creator pages and playback are unavailable. Terms/privacy content must be prepared before public registration. The signed-in profile has an animated metallic star frame, a private editor and accessible Posts/Liked/About tabs. Private avatars can be uploaded as JPEG, PNG or WebP files up to 5 MB to the non-public `profile-avatars` bucket. Storage access is limited to the signed-in owner’s fixed avatar path; the profile stores only that path and displays it through a short-lived signed URL. Visual and signed-in upload checks across themes and screen sizes remain outstanding.
+Public creator pages use `/@username`. The homepage has a real text-only feed; creators choose private or public visibility for each post. Private posts are not shown publicly; moderators can inspect content attached to reports. Public posting is disabled in the database until the project owner assigns a moderator and enables it; reports have an owner-only moderation queue. Photo/video posts, search, playback and social actions remain in progress. Private avatars use the non-public `profile-avatars` bucket and become readable to everyone only while the profile is public. Browser verification of creator visibility, posting, reports and moderation remains outstanding.
 
 There is no approved production deployment yet. Before deployment: finish authorization and moderation, real account/email tests, media/storage permissions, environment configuration, HTTPS, backups/restore, monitoring and security review. Obtain owner approval before public deployment or provider activation. Do not use go run as a production service configuration.
 

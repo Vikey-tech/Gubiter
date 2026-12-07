@@ -21,7 +21,7 @@
 
             <nav class="nav-links">
                 <a href="/">Home</a>
-                <a href="#popular">Popular</a>
+                <a href="#feed">Feed</a>
                 <a href="#creators">Creators</a>
             </nav>
 
@@ -84,13 +84,15 @@
 
                 </div>
 
-                <a href="/login.html" class="login-btn">
-                    Login
-                </a>
-
-                <a href="/register.html" class="register-btn">
-                    Create Account
-                </a>
+                <div class="account-picker">
+                    <button class="account-menu-button" id="accountMenuButton" type="button" aria-label="Open account menu" aria-expanded="false" aria-controls="accountMenu">
+                        <span></span><span></span><span></span>
+                    </button>
+                    <div class="account-menu" id="accountMenu">
+                        <a href="/login.html" class="login-btn">Sign in</a>
+                        <a href="/register.html" class="register-btn">Create Account</a>
+                    </div>
+                </div>
 
             </div>
 
@@ -100,7 +102,7 @@
 
     <!-- Hero -->
     <main>
-        <p class="development-notice container">Gubiter is under development. The cards below are design previews, not published videos or real creator activity.</p>
+        <p class="development-notice container">Gubiter is under development. The community feed currently supports text posts; photo and video posts are still in progress.</p>
 
         <section class="hero">
             <div class="container hero-content">
@@ -113,28 +115,27 @@
 
                     <h1>
                         Discover creators.
-                        <span>Watch what you love.</span>
+                        <span>See what they share.</span>
                     </h1>
 
                     <p class="hero-description">
-                        Explore videos from creators around the world
-                        and discover something new.
+                        Meet public creators and read updates they choose to share.
                     </p>
 
                     <div class="hero-buttons">
 
                         <a
-                            href="#popular"
+                            href="#feed"
                             class="primary-btn"
                         >
-                            Explore Videos
+                            Explore the feed
                         </a>
 
                         <a
                             href="#creators"
                             class="secondary-btn"
                         >
-                            Discover Creators
+                            Meet creators
                         </a>
 
                     </div>
@@ -169,316 +170,48 @@
         </section>
 
 
-        <!-- Popular Videos -->
-        <section
-            class="content-section"
-            id="popular"
-        >
-
+        <section class="content-section" id="feed">
             <div class="container">
-
                 <div class="section-heading">
-
                     <div>
-
-                        <p class="section-label">
-                            EXPLORE
-                        </p>
-
-                        <h2>
-                            Popular Videos
-                        </h2>
-
+                        <p class="section-label">COMMUNITY</p>
+                        <h2>Creator feed</h2>
                     </div>
-
-                    <span class="view-all">Playback coming soon</span>
-
+                    <span class="view-all">Public text posts</span>
                 </div>
-
-
-                <div class="video-grid">
-
-                    <!-- Video 1 -->
-                    <article class="video-card">
-
-                        <div class="video-thumbnail">
-                            <span class="play-icon">
-                                ▶
-                            </span>
+                <div id="feedComposerShell" class="feed-composer-shell" hidden>
+                    <form id="feedComposer" class="feed-composer">
+                        <label for="postBody">Share an update</label>
+                        <textarea id="postBody" name="body" maxlength="2000" rows="4" required placeholder="What are you creating or thinking about?"></textarea>
+                        <div class="composer-controls">
+                            <label for="postVisibility">Who can see this post?</label>
+                            <select id="postVisibility" name="visibility">
+                                <option value="private">Only me</option>
+                                <option value="public" disabled>Everyone</option>
+                            </select>
+                            <button class="primary-btn" type="submit">Publish post</button>
                         </div>
-
-                        <div class="video-info">
-
-                            <h3>
-                                Featured Video One
-                            </h3>
-
-                            <p class="creator-name">
-                                Creator One
-                            </p>
-
-                            <div class="video-meta">
-
-                                <span>
-                                    Preview video
-                                </span>
-
-                                <span>
-                                    •
-                                </span>
-
-                                <span>
-                                    Not published
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- Video 2 -->
-                    <article class="video-card">
-
-                        <div class="video-thumbnail">
-                            <span class="play-icon">
-                                ▶
-                            </span>
-                        </div>
-
-                        <div class="video-info">
-
-                            <h3>
-                                Featured Video Two
-                            </h3>
-
-                            <p class="creator-name">
-                                Creator Two
-                            </p>
-
-                            <div class="video-meta">
-
-                                <span>
-                                    Preview video
-                                </span>
-
-                                <span>
-                                    •
-                                </span>
-
-                                <span>
-                                    Not published
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- Video 3 -->
-                    <article class="video-card">
-
-                        <div class="video-thumbnail">
-                            <span class="play-icon">
-                                ▶
-                            </span>
-                        </div>
-
-                        <div class="video-info">
-
-                            <h3>
-                                Featured Video Three
-                            </h3>
-
-                            <p class="creator-name">
-                                Creator Three
-                            </p>
-
-                            <div class="video-meta">
-
-                                <span>
-                                    Preview video
-                                </span>
-
-                                <span>
-                                    •
-                                </span>
-
-                                <span>
-                                    Not published
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
-
-                    <!-- Video 4 -->
-                    <article class="video-card">
-
-                        <div class="video-thumbnail">
-                            <span class="play-icon">
-                                ▶
-                            </span>
-                        </div>
-
-                        <div class="video-info">
-
-                            <h3>
-                                Featured Video Four
-                            </h3>
-
-                            <p class="creator-name">
-                                Creator Four
-                            </p>
-
-                            <div class="video-meta">
-
-                                <span>
-                                    Preview video
-                                </span>
-
-                                <span>
-                                    •
-                                </span>
-
-                                <span>
-                                    Not published
-                                </span>
-
-                            </div>
-
-                        </div>
-
-                    </article>
-
+                        <p id="postingHelp" class="form-help">Your profile must be public before you can publish to the community feed.</p>
+                        <p id="composerMessage" role="status" aria-live="polite"></p>
+                    </form>
                 </div>
-
+                <p id="feedStatus" class="feed-status" role="status" aria-live="polite">Loading recent posts…</p>
+                <div id="feedList" class="feed-list" aria-live="polite"></div>
             </div>
-
         </section>
 
-
-        <!-- Creators -->
-        <section
-            class="creator-section"
-            id="creators"
-        >
-
+        <section class="creator-section" id="creators">
             <div class="container">
-
                 <div class="section-heading">
-
                     <div>
-
-                        <p class="section-label">
-                            COMMUNITY
-                        </p>
-
-                        <h2>
-                            Featured Creators
-                        </h2>
-
+                        <p class="section-label">MEET THE COMMUNITY</p>
+                        <h2>Public creators</h2>
                     </div>
-
                 </div>
-
-
-                <div class="creator-grid">
-
-                    <!-- Creator 1 -->
-                    <div class="creator-card">
-
-                        <div class="creator-avatar">
-                            C1
-                        </div>
-
-                        <h3>
-                            Creator One
-                        </h3>
-
-                        <p>
-                            Preview creator
-                        </p>
-
-                        <button disabled>Profiles coming soon</button>
-
-                    </div>
-
-
-                    <!-- Creator 2 -->
-                    <div class="creator-card">
-
-                        <div class="creator-avatar">
-                            C2
-                        </div>
-
-                        <h3>
-                            Creator Two
-                        </h3>
-
-                        <p>
-                            Preview creator
-                        </p>
-
-                        <button disabled>Profiles coming soon</button>
-
-                    </div>
-
-
-                    <!-- Creator 3 -->
-                    <div class="creator-card">
-
-                        <div class="creator-avatar">
-                            C3
-                        </div>
-
-                        <h3>
-                            Creator Three
-                        </h3>
-
-                        <p>
-                            Preview creator
-                        </p>
-
-                        <button disabled>Profiles coming soon</button>
-
-                    </div>
-
-
-                    <!-- Creator 4 -->
-                    <div class="creator-card">
-
-                        <div class="creator-avatar">
-                            C4
-                        </div>
-
-                        <h3>
-                            Creator Four
-                        </h3>
-
-                        <p>
-                            Preview creator
-                        </p>
-
-                        <button disabled>Profiles coming soon</button>
-
-                    </div>
-
-                </div>
-
+                <p id="creatorStatus" class="feed-status" role="status" aria-live="polite">Loading creators…</p>
+                <div id="creatorGrid" class="creator-grid"></div>
             </div>
-
         </section>
-
-    </main>
-
-
     <!-- Footer -->
     <footer class="footer">
 
@@ -527,6 +260,10 @@
 
 
     <script src="/static/js/app.js"></script>
+    <script src="/static/vendor/supabase.js"></script>
+    <script src="/static/js/supabase-config.js"></script>
+    <script src="/static/js/public-client.js"></script>
+    <script src="/static/js/feed.js"></script>
 
 </body>
 </html>

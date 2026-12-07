@@ -5,8 +5,8 @@ Use GUBITER_MASTER_SPEC.md as the product specification. Code present is not equ
 1. Audit and repair: startup/navigation repaired; automated checks pass. Finish real account verification.
 2. Architecture/database: retain Go and Supabase Auth/PostgreSQL. Establish reproducible migrations, access rules and server/client responsibilities.
 3. Shared layout/themes: five themes retained; profile frame motion is implemented; finish visual checks for accessibility, signed-in profile and all themes.
-4. Accounts/profiles: verify email flows, persistence, username uniqueness and isolation; private profile UI has accessible Posts/Liked/About tabs and honest empty states; private avatar uploads and owner-only Storage access are implemented on the profile branch. Still verify real uploads, finish public/private profile boundaries and account settings.
-5. Homepage/feed: database-backed text/photos/creator updates, public browsing, search, pagination and top reels area.
+4. Accounts/profiles: verify email flows, persistence, username uniqueness and isolation; private profile UI has accessible Posts/Liked/About tabs, an opt-in public setting and owner-managed text posts. Public creator pages and private avatar access are implemented; owner permissions for the avatar link and visibility fields are now fixed. Verify upload and signed-photo display in a browser. Account settings remain.
+5. Homepage/feed: database-backed public text feed and creator cards are implemented behind RLS. Owner reporting and a moderator review queue are present. The database posting gate is off until the owner assigns a moderator and enables it. Next add photo posts, then search, pagination and the reels area.
 6. Reels/playback: build real players after minimum upload/processing support exists.
 7. Social: authorized likes/comments/replies/follows/saves/history/notifications.
 8. Media: validated uploads, object storage, queues, FFmpeg renditions and failure recovery. Minimum media work may precede phase 6 because playback needs real assets.

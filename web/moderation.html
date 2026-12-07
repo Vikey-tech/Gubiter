@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moderation | Gubiter</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="/" class="logo">Gubiter</a>
+            <nav class="nav-links" aria-label="Main navigation"><a href="/">Home</a><a href="/#feed">Feed</a><a href="/profile.html">My profile</a></nav>
+            <div class="nav-actions"><a href="/profile.html" class="login-btn">My profile</a></div>
+        </div>
+    </header>
+    <main class="moderation-page container">
+        <p class="section-label">GUBITER SAFETY</p>
+        <h1>Report queue</h1>
+        <p class="moderation-intro">Review community reports. Removing a post takes it out of public view; reports are kept for audit.</p>
+        <p id="moderationStatus" class="feed-status" role="status" aria-live="polite">Checking moderator access…</p>
+        <div id="moderationQueue" class="moderation-queue"></div>
+    </main>
+    <footer class="footer"><div class="container footer-content"><a href="/" class="logo">Gubiter</a><a href="/profile.html">Return to profile</a></div></footer>
+    <script src="/static/js/app.js"></script>
+    <script src="/static/vendor/supabase.js"></script>
+    <script src="/static/js/supabase-config.js"></script>
+    <script src="/static/js/public-client.js"></script>
+    <script src="/static/js/moderation.js"></script>
+</body>
+</html>
