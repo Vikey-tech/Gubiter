@@ -961,3 +961,112 @@ button:disabled { cursor: not-allowed; }
 
 .star-avatar .avatar-placeholder { display: grid; place-items: center; width: 56px; height: 56px; background: var(--surface); color: var(--text); font-weight: 800; font-size: 28px; }
 .profile-heading .star-avatar { flex-shrink: 0; }
+
+
+/* Gubiter profile: a calm metallic shimmer that follows the selected theme. */
+.star-avatar {
+    --frame-light: #f5f7fb;
+    --frame-mid: #aeb8c8;
+    --frame-deep: #657184;
+    --frame-glow: rgba(190, 203, 224, 0.34);
+    animation: profile-avatar-float 6.4s ease-in-out infinite;
+    transform-origin: center;
+    will-change: transform;
+}
+.star-avatar::before {
+    background: linear-gradient(
+        128deg,
+        var(--frame-light) 0%,
+        var(--frame-mid) 24%,
+        var(--frame-deep) 48%,
+        var(--frame-mid) 69%,
+        var(--frame-light) 100%
+    );
+    background-size: 260% 260%;
+    filter: drop-shadow(0 0 7px var(--frame-glow));
+    animation: profile-metal-sweep 8s ease-in-out infinite,
+               profile-metal-glow 5.5s ease-in-out infinite;
+}
+html[data-theme='light'] .star-avatar {
+    --frame-light: #f9fafb;
+    --frame-mid: #8b96a3;
+    --frame-deep: #414b58;
+    --frame-glow: rgba(54, 67, 83, 0.28);
+}
+html[data-theme='dark'] .star-avatar {
+    --frame-light: #ffffff;
+    --frame-mid: #b9c4d2;
+    --frame-deep: #788597;
+    --frame-glow: rgba(210, 224, 245, 0.38);
+}
+html[data-theme='brown'] .star-avatar {
+    --frame-light: #f7d6a8;
+    --frame-mid: #c28a58;
+    --frame-deep: #704126;
+    --frame-glow: rgba(211, 146, 91, 0.34);
+}
+html[data-theme='blue'] .star-avatar {
+    --frame-light: #e7f4ff;
+    --frame-mid: #8eb9ff;
+    --frame-deep: #3e6f9f;
+    --frame-glow: rgba(112, 177, 255, 0.4);
+}
+html[data-theme='oxblood'] .star-avatar {
+    --frame-light: #f1c0c7;
+    --frame-mid: #c36572;
+    --frame-deep: #702d38;
+    --frame-glow: rgba(206, 91, 111, 0.38);
+}
+.profile-section {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+}
+.profile-section::before {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    top: -185px;
+    right: -115px;
+    width: 360px;
+    height: 360px;
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--hero-glow), transparent 69%);
+    opacity: 0.7;
+    pointer-events: none;
+    animation: profile-ambient-drift 14s ease-in-out infinite alternate;
+}
+#accountProfile:not([hidden]) {
+    animation: profile-content-arrive 650ms ease-out both;
+}
+@keyframes profile-avatar-float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-5px) scale(1.015); }
+}
+@keyframes profile-metal-sweep {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+}
+@keyframes profile-metal-glow {
+    0%, 100% { filter: drop-shadow(0 0 5px var(--frame-glow)); }
+    50% { filter: drop-shadow(0 0 11px var(--frame-glow)); }
+}
+@keyframes profile-ambient-drift {
+    from { transform: translate3d(0, 0, 0) scale(0.96); opacity: 0.45; }
+    to { transform: translate3d(-24px, 18px, 0) scale(1.06); opacity: 0.82; }
+}
+@keyframes profile-content-arrive {
+    from { opacity: 0; transform: translateY(9px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+    .star-avatar,
+    .star-avatar::before,
+    .profile-section::before,
+    #accountProfile:not([hidden]) {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        will-change: auto;
+    }
+}
