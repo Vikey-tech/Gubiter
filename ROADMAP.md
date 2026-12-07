@@ -5,7 +5,7 @@ Use GUBITER_MASTER_SPEC.md as the product specification. Code present is not equ
 1. Audit and repair: startup/navigation repaired; automated checks pass. Finish real account verification.
 2. Architecture/database: retain Go and Supabase Auth/PostgreSQL. Establish reproducible migrations, access rules and server/client responsibilities.
 3. Shared layout/themes: five themes retained; profile frame motion is implemented; finish visual checks for accessibility, signed-in profile and all themes.
-4. Accounts/profiles: verify email flows, persistence, username uniqueness and isolation; private profile UI now has accessible Posts/Liked/About tabs and honest empty states. Still implement public/private profile boundaries, avatar uploads and account settings.
+4. Accounts/profiles: verify email flows, persistence, username uniqueness and isolation; private profile UI has accessible Posts/Liked/About tabs and honest empty states; private avatar uploads and owner-only Storage access are implemented on the profile branch. Still verify real uploads, finish public/private profile boundaries and account settings.
 5. Homepage/feed: database-backed text/photos/creator updates, public browsing, search, pagination and top reels area.
 6. Reels/playback: build real players after minimum upload/processing support exists.
 7. Social: authorized likes/comments/replies/follows/saves/history/notifications.
