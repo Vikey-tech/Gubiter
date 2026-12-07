@@ -1,6 +1,6 @@
 # Gubiter project status
 
-Updated: 2026-11-12
+Updated: 2026-12-07
 Current phase: Phase 1 repair; foundation/accounts partially implemented.
 
 ## Completed and checked in this repair
@@ -8,10 +8,10 @@ Current phase: Phase 1 repair; foundation/accounts partially implemented.
 - Homepage Login/Create Account links reach their real pages; Login remains visible at mobile widths.
 - Removed invented view/follower counts; labelled design previews and unavailable controls. Footer placeholders are non-interactive coming-soon text.
 - All five themes retained. Invalid/blocked local storage falls back safely; theme selection works without persistence when storage is blocked.
-- Connected the existing star frame to a square profile placeholder. Photo uploads and verified badges are not implemented.
+- Connected the existing star frame to a square profile placeholder. Added a slow theme-matched metallic shimmer and float animation with reduced-motion support. Photo uploads and verified badges are not implemented.
 - Expanded route regression checks and consolidated project documentation.
 
-Validation: go test ./..., go vet ./..., both application JavaScript syntax checks, all 10 mocked account/profile tests and git diff --check passed. App starts at http://127.0.0.1:8080. Browser checks passed for account-page navigation, recovery missing-email feedback, signed-out profile redirect, all five theme selections and blue-theme persistence across reload. Homepage visually inspected at mobile (375px) and desktop (1280px) widths. No browser errors observed in the checked flows. Signed-in profile/frame visual verification remains outstanding.
+Validation: go test ./..., go vet ./..., both application JavaScript syntax checks, all 10 mocked account/profile tests and git diff --check passed. App starts at http://127.0.0.1:8080. Browser checks passed for account-page navigation, recovery missing-email feedback, signed-out profile redirect, all five theme selections and blue-theme persistence across reload. Homepage visually inspected at mobile (375px) and desktop (1280px) widths. No browser errors observed in the checked flows. Signed-in profile/frame visual verification remains outstanding. The new animation has not yet been checked in a browser across themes and screen sizes.
 
 ## Existing implementation
 Supabase signup/login/logout/recovery and private profile editing are present. Live project audit confirmed profiles with RLS enabled and its hosted migration; security/health advisors reported no findings. These are limited checks, not full security certification. Current live policies and cross-user isolation must still be tested independently.
