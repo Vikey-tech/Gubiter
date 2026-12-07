@@ -250,6 +250,8 @@
                         .select('username, display_name, bio, avatar_path').eq('id', verifiedUser.id).maybeSingle();
                     if (profileError) { say('Your profile could not load. Reload to try again.'); return; }
                     hasProfile = Boolean(row);
+                    if (avatarInput) avatarInput.disabled = !hasProfile;
+                    if (avatarUploadButton) avatarUploadButton.disabled = true;
                     editor.elements.username.value = row?.username || verifiedUser.user_metadata?.username || '';
                     editor.elements.displayName.value = row?.display_name || '';
                     editor.elements.bio.value = row?.bio || '';
