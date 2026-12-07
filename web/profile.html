@@ -156,26 +156,57 @@
          PROFILE
     =============================== -->
 
-    <main class="profile-page"><div class="container">
-<section class="profile-section">
-<p class="section-label">YOUR ACCOUNT</p>
+    <main class="profile-page">
+<div class="container">
+<section class="profile-section" aria-labelledby="profilePageTitle">
+<div class="profile-cover" aria-hidden="true"></div>
+<div class="profile-content">
+<p class="section-label" id="profilePageTitle">YOUR PRIVATE PROFILE</p>
 <div id="accountProfile" hidden>
-<div class="profile-heading"><span class="star-avatar" aria-label="Profile photo placeholder"><span class="avatar-placeholder" aria-hidden="true">G</span></span><div><h1 id="accountName"></h1><p id="accountHandle"></p></div></div>
-<p id="accountBio"></p>
+<div class="profile-heading">
+<span class="star-avatar" id="profileAvatarFrame" role="img" aria-label="Gubiter four-point star frame with a placeholder photo"><img id="profileAvatarImage" alt="" aria-hidden="true" hidden><span class="avatar-placeholder" id="avatarPlaceholder" aria-hidden="true">G</span></span>
+<div class="profile-identity">
+<h1 id="accountName"></h1>
+<p id="accountHandle"></p>
+<span class="profile-visibility">Private in this build</span>
+</div>
+</div>
+<p id="accountBio">Tell the community a little about yourself.</p>
 <p class="profile-email">Signed in as <span id="accountEmail"></span></p>
+<div class="profile-actions">
+<details class="profile-edit-details">
+<summary>Edit profile</summary>
 <form id="profileForm" class="profile-editor" method="post" hidden>
 <h2>Edit your profile</h2>
 <p>Your username is unique. Your profile is currently visible only to you.</p>
 <div class="form-group"><label for="profileUsername">Username</label><input id="profileUsername" name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[a-z0-9_]{3,30}" aria-describedby="usernameHelp"><small id="usernameHelp">3-30 lowercase letters, numbers or underscores.</small></div>
 <div class="form-group"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" name="displayName" autocomplete="nickname" maxlength="80"></div>
 <div class="form-group"><label for="profileBio">Bio</label><textarea id="profileBio" name="bio" rows="4" maxlength="500" placeholder="What do you love creating or discovering?"></textarea><small>Up to 500 characters.</small></div>
+<div class="form-group profile-avatar-upload"><label for="profileAvatarFile">Profile photo</label><input id="profileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatarUploadHelp"><small id="avatarUploadHelp">JPEG, PNG or WebP. Up to 5 MB. Only you can access your photo in this private profile.</small><button id="uploadAvatarButton" type="button" class="auth-submit" disabled>Upload photo</button><p id="avatarMessage" role="status" aria-live="polite"></p></div>
 <button type="submit" class="auth-submit">Save profile</button>
 </form>
-</div>
-<p id="accountMessage" role="status">Checking your account...</p>
+</details>
 <button id="logoutButton" type="button" class="auth-submit">Sign out</button>
+</div>
+<div class="profile-tabs" role="tablist" aria-label="Profile sections">
+<button class="profile-tab" type="button" role="tab" id="postsTab" aria-controls="postsPanel" aria-selected="true" tabindex="0">Posts</button>
+<button class="profile-tab" type="button" role="tab" id="likedTab" aria-controls="likedPanel" aria-selected="false" tabindex="-1">Liked</button>
+<button class="profile-tab" type="button" role="tab" id="aboutTab" aria-controls="aboutPanel" aria-selected="false" tabindex="-1">About</button>
+</div>
+<section class="profile-tab-panel" role="tabpanel" id="postsPanel" aria-labelledby="postsTab" tabindex="0">
+<div class="profile-empty-state"><span class="empty-star" aria-hidden="true">✦</span><h2>Your posts will appear here</h2><p>Posting is not available yet. This space will show your content when that feature is built.</p></div>
 </section>
-</div></main>
+<section class="profile-tab-panel" role="tabpanel" id="likedPanel" aria-labelledby="likedTab" tabindex="0" hidden>
+<div class="profile-empty-state"><span class="empty-star" aria-hidden="true">♡</span><h2>Your liked content will appear here</h2><p>Likes are not available yet, so there is no activity to show.</p></div>
+</section>
+<section class="profile-tab-panel" role="tabpanel" id="aboutPanel" aria-labelledby="aboutTab" tabindex="0" hidden>
+<div class="profile-about-grid"><div><span class="fact-label">PROFILE VISIBILITY</span><p>Private to your account in the current build.</p></div><div><span class="fact-label">EDITABLE DETAILS</span><p>Display name, username and bio.</p></div><div><span class="fact-label">PROFILE PHOTO</span><p>A private JPEG, PNG or WebP photo can be uploaded from Edit profile.</p></div></div>
+</section>
+</div>
+<p id="accountMessage" role="status" aria-live="polite">Checking your account...</p>
+</section>
+</div>
+</main>
 
 
 
@@ -243,6 +274,7 @@
     <script src="/static/vendor/supabase.js"></script>
     <script src="/static/js/supabase-config.js"></script>
     <script src="/static/js/auth.js"></script>
+    <script src="/static/js/profile.js"></script>
 
 
 </body>

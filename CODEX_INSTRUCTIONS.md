@@ -2,11 +2,11 @@
 
 Read GUBITER_MASTER_SPEC.md, PROJECT_STATUS.md and ROADMAP.md before work. Inspect the actual checkout and preserve uncommitted changes. Make a Git checkpoint or backup before major edits. Explain major architectural changes first.
 
-Keep Go, plain HTML/CSS/JavaScript and the existing Supabase direction. Use Go formatting and small focused handlers/modules. Keep first-party browser logic in shared JavaScript, styling in shared CSS, and avoid inline scripts/styles incompatible with CSP. Preserve five themes and the square-image four-point metallic frame. Verification badges must be separate and backend-controlled.
+Keep Go, plain HTML/CSS/JavaScript and the existing Supabase direction. Use Go formatting and small focused handlers/modules. Keep first-party browser logic in shared JavaScript, styling in shared CSS, and avoid inline scripts/styles incompatible with CSP. Preserve five themes and the square-image four-point metallic frame. Keep frame motion theme-driven and honor reduced-motion preferences. Avatar uploads now use a private Supabase Storage bucket and owner-scoped object policies; preserve the fixed `{auth.uid()}/avatar` path and signed URL flow. Keep upload limits/type validation aligned with the migration (5 MB, JPEG/PNG/WebP). Verification badges must be separate and backend-controlled.
 
 Supabase Auth owns credentials. Never implement a parallel password store or treat editable user metadata as roles. Never expose service-role/secret keys. Enforce data access at the database/server, not just by hiding UI. Do not apply the obsolete migrations/000001_initial.sql to Supabase. Inspect current schema before database changes; preserve migrations and test ownership isolation.
 
-Do not fabricate activity, analytics, verification, payments or provider success. Clearly label unavailable functions. Ask the owner before payments, external provider activation, production deployment or irreversible operations.
+Use accessible keyboard-operable profile tabs and honest empty states for unavailable content. Do not fabricate activity, analytics, verification, payments or provider success. Clearly label unavailable functions. Ask the owner before payments, external provider activation, production deployment or irreversible operations.
 
 Run relevant checks from README.md. For UI changes verify desktop/mobile, keyboard navigation and all affected themes. Distinguish mocked tests from real account/email/database testing. Update all four project documents as progress changes; mark completed only with evidence. Do not push or deploy unless requested. Explain outcomes in plain language.
 

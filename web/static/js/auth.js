@@ -5,8 +5,16 @@
     const register = document.getElementById('registerForm');
     const profile = document.getElementById('accountProfile');
     const editor = document.getElementById('profileForm');
+    const avatarInput = document.getElementById('profileAvatarFile');
+    const avatarUploadButton = document.getElementById('uploadAvatarButton');
+    const avatarImage = document.getElementById('profileAvatarImage');
+    const avatarPlaceholder = document.getElementById('avatarPlaceholder');
+    const avatarFrame = document.getElementById('profileAvatarFrame');
+    const avatarMessage = document.getElementById('avatarMessage');
     let verifiedUser;
     let hasProfile = false;
+    if (avatarInput) avatarInput.disabled = true;
+    if (avatarUploadButton) avatarUploadButton.disabled = true;
     const message = document.querySelector('.auth-form .form-message') || document.getElementById('accountMessage');
     const say = (text) => { if (message) message.textContent = text; };
     if (message) { message.setAttribute('role', 'status'); message.setAttribute('aria-live', 'polite'); }
@@ -118,10 +126,29 @@
     });
 
     const logout = document.getElementById('logoutButton');
+    const showAvatar = async (path) => {
+        if (!avatarImage || !avatarPlaceholder || !avatarFrame) return;
+        if (!path) {
+            avatarImage.hidden = true;
+            avatarImage.removeAttribute('src');
+            avatarPlaceholder.hidden = false;
+            avatarFrame.setAttribute('aria-label', 'Gubiter four-point star frame with a placeholder photo');
+            return;
+        }
+        const { data, error } = await client.storage.from('profile-avatars').createSignedUrl(path, 3600);
+        if (error) throw error;
+        avatarImage.src = data.signedUrl;
+        avatarImage.hidden = false;
+        avatarPlaceholder.hidden = true;
+        avatarFrame.setAttribute('aria-label', 'Profile photo inside the Gubiter four-point star frame');
+    };
     const showProfile = (row) => {
         document.getElementById('accountName').textContent = row.display_name || row.username;
         document.getElementById('accountHandle').textContent = '@' + row.username;
         document.getElementById('accountBio').textContent = row.bio || 'Tell the community a little about yourself.';
+        showAvatar(row.avatar_path).catch(() => {
+            if (avatarMessage) avatarMessage.textContent = 'Your profile photo could not load. Reload the page to try again.';
+        });
     };
     editor?.addEventListener('submit', () => run(editor, async () => {
         if (!verifiedUser) throw new Error('Please sign in again before saving.');
@@ -134,15 +161,67 @@
         const query = hasProfile
             ? client.from('profiles').update(changes).eq('id', verifiedUser.id)
             : client.from('profiles').insert({ id: verifiedUser.id, ...changes });
-        const { data, error } = await query.select('username, display_name, bio').single();
+        const { data, error } = await query.select('username, display_name, bio, avatar_path').single();
         if (error) {
             if (error.code === '23505') throw new Error('That username is already taken. Please choose another.');
             throw new Error('Your profile could not be saved. Please try again.');
         }
         showProfile(data);
         hasProfile = true;
+        if (avatarInput) avatarInput.disabled = false;
+        if (avatarUploadButton) avatarUploadButton.disabled = !avatarInput?.files?.[0];
         say('Profile saved.');
     }));
+    avatarInput?.addEventListener('change', () => {
+        const file = avatarInput.files?.[0];
+        if (avatarUploadButton) avatarUploadButton.disabled = !file || !hasProfile;
+        if (avatarMessage) avatarMessage.textContent = file ? 'Ready to upload. Your photo stays private.' : '';
+    });
+    avatarUploadButton?.addEventListener('click', async () => {
+        const file = avatarInput?.files?.[0];
+        if (!verifiedUser || !hasProfile) {
+            if (avatarMessage) avatarMessage.textContent = 'Save your profile before adding a photo.';
+            return;
+        }
+        const allowedTypes = ['image/jpeg', 'image/png', 'image/webp'];
+        if (!file || !allowedTypes.includes(file.type)) {
+            if (avatarMessage) avatarMessage.textContent = 'Choose a JPEG, PNG or WebP image.';
+            return;
+        }
+        if (file.size > 5 * 1024 * 1024) {
+            if (avatarMessage) avatarMessage.textContent = 'Choose an image smaller than 5 MB.';
+            return;
+        }
+        avatarUploadButton.disabled = true;
+        avatarInput.disabled = true;
+        if (avatarMessage) avatarMessage.textContent = 'Uploading your private photo…';
+        try {
+            const path = verifiedUser.id + '/avatar';
+            const { error: uploadError } = await client.storage.from('profile-avatars').upload(path, file, {
+                cacheControl: '3600',
+                contentType: file.type,
+                upsert: true
+            });
+            if (uploadError) throw uploadError;
+            const { data, error: profileError } = await client.from('profiles')
+                .update({ avatar_path: path })
+                .eq('id', verifiedUser.id)
+                .select('avatar_path')
+                .single();
+            if (profileError) throw profileError;
+            try {
+                await showAvatar(data.avatar_path);
+                if (avatarMessage) avatarMessage.textContent = 'Profile photo updated.';
+            } catch {
+                if (avatarMessage) avatarMessage.textContent = 'Photo saved. Reload the page if it does not appear.';
+            }
+        } catch {
+            if (avatarMessage) avatarMessage.textContent = 'Your photo could not be uploaded. Check the file and try again.';
+        } finally {
+            avatarInput.disabled = false;
+            avatarUploadButton.disabled = !avatarInput.files?.[0];
+        }
+    });
     logout?.addEventListener('click', async () => {
         logout.disabled = true;
         try {
@@ -168,9 +247,11 @@
                 if (editor) {
                     verifiedUser = data.user;
                     const { data: row, error: profileError } = await client.from('profiles')
-                        .select('username, display_name, bio').eq('id', verifiedUser.id).maybeSingle();
+                        .select('username, display_name, bio, avatar_path').eq('id', verifiedUser.id).maybeSingle();
                     if (profileError) { say('Your profile could not load. Reload to try again.'); return; }
                     hasProfile = Boolean(row);
+                    if (avatarInput) avatarInput.disabled = !hasProfile;
+                    if (avatarUploadButton) avatarUploadButton.disabled = true;
                     editor.elements.username.value = row?.username || verifiedUser.user_metadata?.username || '';
                     editor.elements.displayName.value = row?.display_name || '';
                     editor.elements.bio.value = row?.bio || '';
