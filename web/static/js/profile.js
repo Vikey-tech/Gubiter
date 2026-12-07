@@ -30,11 +30,4 @@
         });
     });
 
-    const form = document.getElementById('profileForm');
-    if (form) {
-        form.addEventListener('submit', () => {
-            // The existing auth handler owns saving; keep the editor open so its
-            // success or error message and field values stay visible.
-        });
-    }
 })();
