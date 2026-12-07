@@ -164,7 +164,7 @@
 <p class="section-label" id="profilePageTitle">YOUR PRIVATE PROFILE</p>
 <div id="accountProfile" hidden>
 <div class="profile-heading">
-<span class="star-avatar" role="img" aria-label="Gubiter four-point star profile frame with a placeholder photo"><span class="avatar-placeholder" aria-hidden="true">G</span></span>
+<span class="star-avatar" id="profileAvatarFrame" role="img" aria-label="Gubiter four-point star frame with a placeholder photo"><img id="profileAvatarImage" alt="" aria-hidden="true" hidden><span class="avatar-placeholder" id="avatarPlaceholder" aria-hidden="true">G</span></span>
 <div class="profile-identity">
 <h1 id="accountName"></h1>
 <p id="accountHandle"></p>
@@ -182,6 +182,7 @@
 <div class="form-group"><label for="profileUsername">Username</label><input id="profileUsername" name="username" autocomplete="username" required minlength="3" maxlength="30" pattern="[a-z0-9_]{3,30}" aria-describedby="usernameHelp"><small id="usernameHelp">3-30 lowercase letters, numbers or underscores.</small></div>
 <div class="form-group"><label for="profileDisplayName">Display name</label><input id="profileDisplayName" name="displayName" autocomplete="nickname" maxlength="80"></div>
 <div class="form-group"><label for="profileBio">Bio</label><textarea id="profileBio" name="bio" rows="4" maxlength="500" placeholder="What do you love creating or discovering?"></textarea><small>Up to 500 characters.</small></div>
+<div class="form-group profile-avatar-upload"><label for="profileAvatarFile">Profile photo</label><input id="profileAvatarFile" type="file" accept="image/jpeg,image/png,image/webp" aria-describedby="avatarUploadHelp"><small id="avatarUploadHelp">JPEG, PNG or WebP. Up to 5 MB. Only you can access your photo in this private profile.</small><button id="uploadAvatarButton" type="button" class="auth-submit" disabled>Upload photo</button><p id="avatarMessage" role="status" aria-live="polite"></p></div>
 <button type="submit" class="auth-submit">Save profile</button>
 </form>
 </details>
