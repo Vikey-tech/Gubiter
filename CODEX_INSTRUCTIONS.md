@@ -6,7 +6,7 @@ Keep Go, plain HTML/CSS/JavaScript and the existing Supabase direction. Use Go f
 
 Supabase Auth owns credentials. Never implement a parallel password store or treat editable user metadata as roles. Never expose service-role/secret keys. Enforce data access at the database/server, not just by hiding UI. Do not apply the obsolete migrations/000001_initial.sql to Supabase. Inspect current schema before database changes; preserve migrations and test ownership isolation.
 
-Do not fabricate activity, analytics, verification, payments or provider success. Clearly label unavailable functions. Ask the owner before payments, external provider activation, production deployment or irreversible operations.
+Use accessible keyboard-operable profile tabs and honest empty states for unavailable content. Do not fabricate activity, analytics, verification, payments or provider success. Clearly label unavailable functions. Ask the owner before payments, external provider activation, production deployment or irreversible operations.
 
 Run relevant checks from README.md. For UI changes verify desktop/mobile, keyboard navigation and all affected themes. Distinguish mocked tests from real account/email/database testing. Update all four project documents as progress changes; mark completed only with evidence. Do not push or deploy unless requested. Explain outcomes in plain language.
 
